@@ -1,0 +1,14 @@
+{
+  "appId": "com.prismaforge.app",
+  "appName": "PrismaForge",
+  "webDir": "dist",
+  "server": {
+    "url": "https://ais-pre-ropnd5kcrg42y2imqv6fnp-953952445980.us-east1.run.app",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "backgroundColor": "#070b14"
+  }
+}

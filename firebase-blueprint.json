@@ -1,0 +1,243 @@
+{
+  "entities": {
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "UI appearance and theme preferences for a user without PII.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the settings owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        },
+        "accent": {
+          "type": "string",
+          "enum": ["sapphire", "emerald", "amber", "rose", "violet"]
+        },
+        "christmasMode": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "theme", "accent", "christmasMode", "updatedAt"]
+    },
+    "Folder": {
+      "title": "Folder",
+      "description": "User folder for organizing created applications.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "color": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "color", "createdAt", "updatedAt"]
+    },
+    "AppRecord": {
+      "title": "AppRecord",
+      "description": "Metadata document for a user-created application in PrismaForge.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "juego",
+            "herramienta",
+            "calculadora",
+            "multimedia",
+            "camara",
+            "social",
+            "chat",
+            "gps",
+            "finanzas",
+            "utilidad",
+            "web",
+            "otro"
+          ]
+        },
+        "iconKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "accentColor": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "folderId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "favorite": {
+          "type": "boolean"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ready", "error"]
+        },
+        "lastError": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "codeSize": {
+          "type": "integer"
+        },
+        "version": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "description",
+        "category",
+        "iconKey",
+        "accentColor",
+        "folderId",
+        "favorite",
+        "prompt",
+        "status",
+        "lastError",
+        "codeSize",
+        "version",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppSource": {
+      "title": "AppSource",
+      "description": "Standalone executable HTML/CSS/JS source code for a created application.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "htmlCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 750000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "htmlCode", "updatedAt"]
+    },
+    "AppMessage": {
+      "title": "AppMessage",
+      "description": "Chat turn between user and PrismaForge AI while editing or fixing an app.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "role", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Per-user theme and customization preferences."
+    },
+    "/users/{userId}/folders/{folderId}": {
+      "schema": { "$ref": "#/entities/Folder" },
+      "description": "Per-user folders for organizing applications."
+    },
+    "/users/{userId}/apps/{appId}": {
+      "schema": { "$ref": "#/entities/AppRecord" },
+      "description": "Lightweight metadata documents for up to 500+ user-created apps."
+    },
+    "/users/{userId}/apps/{appId}/source/{sourceId}": {
+      "schema": { "$ref": "#/entities/AppSource" },
+      "description": "On-demand HTML/CSS/JS source document for each created app."
+    },
+    "/users/{userId}/apps/{appId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/AppMessage" },
+      "description": "Per-app AI editing and repair conversation history."
+    }
+  }
+}
