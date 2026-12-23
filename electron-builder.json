@@ -12,7 +12,9 @@
   "extraMetadata": {
     "main": "electron/main.cjs"
   },
+  "buildVersion": "1.2.5",
   "win": {
+    "artifactName": "${productName}-v${version}-${arch}.${ext}",
     "target": [
       {
         "target": "nsis",
@@ -28,6 +30,7 @@
     "oneClick": false,
     "allowToChangeInstallationDirectory": true,
     "createDesktopShortcut": true,
-    "createStartMenuShortcut": true
+    "createStartMenuShortcut": true,
+    "artifactName": "${productName}-v${version}-Setup.${ext}"
   }
 }
